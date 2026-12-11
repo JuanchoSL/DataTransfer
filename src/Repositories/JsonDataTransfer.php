@@ -6,6 +6,7 @@ namespace JuanchoSL\DataTransfer\Repositories;
 
 use JuanchoSL\Exceptions\ExpectationFailedException;
 use JuanchoSL\Exceptions\UnprocessableEntityException;
+use JuanchoSL\Validators\Types\Strings\StringValidation;
 
 class JsonDataTransfer extends ArrayDataTransfer
 {
@@ -13,7 +14,7 @@ class JsonDataTransfer extends ArrayDataTransfer
     public function __construct(string $json)
     {
         if (is_string($json)) {
-            if (is_file($json) && file_exists($json)) {
+            if (!StringValidation::isBinary($json) && is_file($json) && file_exists($json)) {
                 $json = file_get_contents($json);
             }
         }

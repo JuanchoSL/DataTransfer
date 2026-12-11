@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace JuanchoSL\DataTransfer\Repositories;
 
 use JuanchoSL\Exceptions\UnprocessableEntityException;
+use JuanchoSL\Validators\Types\Strings\StringValidation;
 
 class XmlDataTransfer extends ArrayDataTransfer
 {
@@ -12,7 +13,7 @@ class XmlDataTransfer extends ArrayDataTransfer
     public function __construct(\SimpleXMLElement|string $xml)
     {
         if (is_string($xml)) {
-            if (is_file($xml) && file_exists($xml)) {
+            if (!StringValidation::isBinary($xml) && is_file($xml) && file_exists($xml)) {
                 $xml = file_get_contents($xml);
             }
             if (empty($xml)) {

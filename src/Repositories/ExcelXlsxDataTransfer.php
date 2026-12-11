@@ -4,6 +4,7 @@ namespace JuanchoSL\DataTransfer\Repositories;
 
 use JuanchoSL\Exceptions\PreconditionRequiredException;
 use JuanchoSL\Exceptions\UnprocessableEntityException;
+use JuanchoSL\Validators\Types\Strings\StringValidation;
 use Vtiful\Kernel\Excel;
 use ZipArchive;
 
@@ -17,7 +18,7 @@ class ExcelXlsxDataTransfer extends ArrayDataTransfer
         }
         $excel_data = [];
         if (is_string($excel)) {
-            if (!is_file($excel) || str_contains($excel, chr(0)) !== false) {
+            if (StringValidation::isBinary($excel) || !is_file($excel) || str_contains($excel, chr(0)) !== false) {
                 $excel_file = tempnam(sys_get_temp_dir(), 'xlsx');
                 file_put_contents($excel_file, $excel);
                 $excel = $excel_file;

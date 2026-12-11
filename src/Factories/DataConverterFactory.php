@@ -23,7 +23,7 @@ class DataConverterFactory
 {
     /**
      * Summary of asArray
-     * @param \JuanchoSL\DataTransfer\Contracts\DataTransferInterface $dto
+     * @param DataTransferInterface $dto
      * @return array<int|string, mixed>
      */
     public static function asArray(DataTransferInterface $dto): array

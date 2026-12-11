@@ -3,6 +3,7 @@
 namespace JuanchoSL\DataTransfer\Repositories;
 
 use JuanchoSL\Exceptions\UnprocessableEntityException;
+use JuanchoSL\Validators\Types\Strings\StringValidation;
 use SimpleXMLElement;
 use ZipArchive;
 
@@ -12,7 +13,7 @@ class OdsDataTransfer extends ArrayDataTransfer
     public function __construct(string $object)
     {
         if (is_string($object)) {
-            if (!is_file($object) || str_contains($object, chr(0)) !== false) {
+            if (StringValidation::isBinary($object) || !is_file($object) || str_contains($object, chr(0)) !== false) {
                 $object_file = tempnam(sys_get_temp_dir(), 'ods');
                 file_put_contents($object_file, $object);
                 $object = $object_file;

@@ -3,13 +3,14 @@
 namespace JuanchoSL\DataTransfer\Repositories;
 
 use JuanchoSL\DataManipulation\Manipulators\Arrays\ArrayManipulators;
+use JuanchoSL\Validators\Types\Strings\StringValidation;
 
 class DifDataTransfer extends ArrayDataTransfer
 {
     public function __construct(array|string $dif)
     {
         if (is_string($dif)) {
-            if (is_file($dif) && file_exists($dif)) {
+            if (!StringValidation::isBinary($dif) && is_file($dif) && file_exists($dif)) {
                 $dif = file($dif, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
             } else {
                 $dif = str_replace(["\r\n", "\r"], "\n", $dif);

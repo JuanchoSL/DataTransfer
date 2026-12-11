@@ -3,6 +3,7 @@
 namespace JuanchoSL\DataTransfer\Repositories;
 
 use JuanchoSL\Exceptions\UnprocessableEntityException;
+use JuanchoSL\Validators\Types\Strings\StringValidation;
 
 class CsvDataTransfer extends ArrayDataTransfer
 {
@@ -11,12 +12,12 @@ class CsvDataTransfer extends ArrayDataTransfer
     /**
      * Summary of __construct
      * @param array<int|string>|string $csv
-     * @throws \JuanchoSL\Exceptions\UnprocessableEntityException
+     * @throws UnprocessableEntityException
      */
     public function __construct(array|string $csv)
     {
         if (is_string($csv)) {
-            if (is_file($csv) && file_exists($csv)) {
+            if (!StringValidation::isBinary($csv) && is_file($csv) && file_exists($csv)) {
                 $csv = file($csv);
             } else {
                 $csv = str_replace(["\r\n", "\n"], "\r", $csv);

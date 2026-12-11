@@ -6,6 +6,7 @@ namespace JuanchoSL\DataTransfer\Repositories;
 
 use JuanchoSL\Exceptions\PreconditionRequiredException;
 use JuanchoSL\Exceptions\UnprocessableEntityException;
+use JuanchoSL\Validators\Types\Strings\StringValidation;
 
 class YamlDataTransfer extends ArrayDataTransfer
 {
@@ -16,7 +17,7 @@ class YamlDataTransfer extends ArrayDataTransfer
             throw new PreconditionRequiredException("YAML extension is not installed in order to process yaml data");
         }
         if (is_string($yaml)) {
-            if (is_file($yaml) && file_exists($yaml)) {
+            if (!StringValidation::isBinary($yaml) && is_file($yaml) && file_exists($yaml)) {
                 $yaml = file_get_contents($yaml);
             }
         }

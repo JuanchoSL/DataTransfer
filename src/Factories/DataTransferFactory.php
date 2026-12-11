@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace JuanchoSL\DataTransfer\Factories;
 
@@ -194,13 +192,13 @@ class DataTransferFactory
             throw new UnsupportedMediaTypeException("Any media-type are supported from ['" . implode(',', $content_types) . "']");
         }
         $content_types = $content_type;
-        return (is_file($contents) && file_exists($contents)) ? static::byFile($contents, $data) : static::byString($contents, $data);
+        return (!empty($contents) && !StringValidation::isBinary($contents) && is_file($contents) && file_exists($contents)) ? static::byFile($contents, $data) : static::byString($contents, $data);
     }
 
     public static function create(mixed $value = null): DataTransferInterface|string|int|float|bool|null
     {
-        if (is_string($value)) {
-            if (is_file($value) && file_exists($value)) {
+        if (!empty($value) && is_string($value)) {
+            if (!StringValidation::isBinary($value) && is_file($value) && file_exists($value)) {
                 return static::byFile($value);
             } else {
                 return static::byString($value);
@@ -305,11 +303,11 @@ class DataTransferFactory
 
     protected static function iFIsFileGivemeData(string $file, int $num_lines_or_all_string = 0): array|string
     {
-        if (is_file($file) && file_exists($file) && empty($num_lines_or_all_string)) {
+        if (!empty($file) && !StringValidation::isBinary($file) && is_file($file) && file_exists($file) && empty($num_lines_or_all_string)) {
             return file_get_contents($file);
         } elseif (empty($num_lines_or_all_string)) {
             return $file;
-        } elseif (is_file($file) && file_exists($file)) {
+        } elseif (!empty($file) && !StringValidation::isBinary($file) && is_file($file) && file_exists($file)) {
             return array_slice(file($file), 0, $num_lines_or_all_string);
         } else {
             $path = tempnam(sys_get_temp_dir(), 'dto');
