@@ -115,7 +115,7 @@ class Format
 
     public static function tryFrom(int|string $type): ?static
     {
-        if (is_integer($type)) {
+        if (is_int($type)) {
             $cases = static::cases();
             return (isset($cases[$type])) ? $cases[$type] : null;
         }

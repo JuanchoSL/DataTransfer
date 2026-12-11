@@ -20,7 +20,7 @@ abstract class AbstractConverter implements DataConverterInterface
     /**
      * 
      * Set the data into the converter
-     * @param \JuanchoSL\DataTransfer\Contracts\DataTransferInterface $data
+     * @param DataTransferInterface $data
      * @return void
      */
     public function setData(DataTransferInterface $data): void
@@ -30,7 +30,7 @@ abstract class AbstractConverter implements DataConverterInterface
 
     /**
      * Set the data and convert it
-     * @param \JuanchoSL\DataTransfer\Contracts\DataTransferInterface $data
+     * @param DataTransferInterface $data
      * @return mixed
      */
     public static function convert(DataTransferInterface $data): mixed

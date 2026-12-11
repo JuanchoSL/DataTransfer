@@ -4,6 +4,7 @@ namespace JuanchoSL\DataTransfer\Repositories;
 
 use JuanchoSL\Exceptions\PreconditionRequiredException;
 use JuanchoSL\Exceptions\UnprocessableEntityException;
+use JuanchoSL\Validators\Types\Strings\StringValidation;
 
 class ExcelXmlDataTransfer extends ArrayDataTransfer
 {
@@ -15,7 +16,7 @@ class ExcelXmlDataTransfer extends ArrayDataTransfer
         }
         $xml_data = [];
         if (is_string($xml)) {
-            if (!is_file($xml)) {
+            if (StringValidation::isBinary($xml) || !is_file($xml)) {
                 $xml_file = tempnam(sys_get_temp_dir(), __CLASS__);
                 file_put_contents($xml_file, $xml);
                 $xml = $xml_file;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace JuanchoSL\DataTransfer\Repositories;
 
 use JuanchoSL\Exceptions\UnprocessableEntityException;
+use JuanchoSL\Validators\Types\Strings\StringValidation;
 
 class IniDataTransfer extends ArrayDataTransfer
 {
@@ -12,7 +13,7 @@ class IniDataTransfer extends ArrayDataTransfer
     public function __construct(string $ini)
     {
         if (is_string($ini)) {
-            if (is_file($ini) && file_exists($ini)) {
+            if (!StringValidation::isBinary($ini) && is_file($ini) && file_exists($ini)) {
                 $ini = file_get_contents($ini);
             }
         }
