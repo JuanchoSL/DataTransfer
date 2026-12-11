@@ -1,5 +1,17 @@
 # Change Log - DataTransfer
 
+## [1.0.18] - 2026-12-11
+
+### Added
+
+- check full compatibility with php8.6 stable versions
+
+### Changed
+
+### Fixed
+
+- check if strings are containing null bytes or binary chars before check if is a real file path
+
 ## [1.0.17] - 2026-08-30
 
 ### Added
